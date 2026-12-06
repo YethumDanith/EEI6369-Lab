@@ -1,0 +1,16 @@
+# Runs the app on EC2 against Amazon RDS (no local database).
+# Usage on the EC2 host:  docker compose -f docker-compose.prod.yml --env-file .env up -d
+services:
+  app:
+    image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
+    container_name: student-management
+    restart: unless-stopped
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_SSLMODE: require # RDS enforces TLS
+    ports:
+      - "8080:8080"
