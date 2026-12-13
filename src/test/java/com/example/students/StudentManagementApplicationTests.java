@@ -31,7 +31,7 @@ class StudentManagementApplicationTests {
     @Test
     void crudLifecycle() throws Exception {
         String body = """
-                {"firstName":"Ada","lastName":"Lovelace","email":"ada@example.com","course":"Maths"}""";
+                {"firstName":"Yethum","lastName":"Danith","email":"yethum@gmail.com","course":"Maths"}""";
 
         mvc.perform(post("/api/students").contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isCreated())
