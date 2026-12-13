@@ -27,7 +27,7 @@ services:
       DB_NAME: ${DB_NAME:-studentdb}
       DB_USERNAME: ${DB_USERNAME:-postgres}
       DB_PASSWORD: ${DB_PASSWORD:-postgres}
-      DB_SSLMODE: disable # use "require" against RDS
+      DB_SSLMODE: disable
     ports:
       - "${APP_PORT:-8080}:8080"
 
